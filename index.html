@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UGC Ad Builder | AI-Powered Creative Studio</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Create high-converting UGC video ads in seconds with Gemini 3.0 and Veo 3.1. Drag & drop images, describe your product, and watch the magic happen.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient Background Elements -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <!-- Navigation Bar -->
+    <header class="app-header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                        <rect x="1" y="5" width="15" height="14" rx="3" ry="3"></rect>
+                    </svg>
+                </span>
+                <span class="logo-text">UGC<span class="highlight">Studio</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="#samples" class="nav-link">Examples</a>
+                <a href="#builder" class="nav-link">Ad Builder</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="#builder" class="btn btn-nav">Try Builder</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <!-- Corner Floating UGC Thumbnails -->
+            <div class="corner-thumbnail tl-thumb">
+                <div class="thumb-aspect">
+                    <img src="assets/hero-tl.png" alt="Cosmetic Review Ad Mockup">
+                    <div class="thumb-badge">Beauty</div>
+                </div>
+            </div>
+            <div class="corner-thumbnail tr-thumb">
+                <div class="thumb-aspect">
+                    <img src="assets/hero-tr.png" alt="Tech Unboxing Ad Mockup">
+                    <div class="thumb-badge">Tech</div>
+                </div>
+            </div>
+            <div class="corner-thumbnail bl-thumb">
+                <div class="thumb-aspect">
+                    <img src="assets/hero-bl.png" alt="Fashion Haul Ad Mockup">
+                    <div class="thumb-badge">Fashion</div>
+                </div>
+            </div>
+            <div class="corner-thumbnail br-thumb">
+                <div class="thumb-aspect">
+                    <img src="assets/hero-br.png" alt="Fitness lifestyle Ad Mockup">
+                    <div class="thumb-badge">Fitness</div>
+                </div>
+            </div>
+
+            <!-- Central Hero Content -->
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge-wrapper">
+                        <span class="tech-badge">
+                            <span class="pulse-dot"></span>
+                            Powered by Gemini 3.0, n8n, NanoBanana, and Veo 3.1
+                        </span>
+                    </div>
+
+                    <h1 class="hero-title">Create UGC Ads<br>That <span class="text-gradient">Convert</span></h1>
+                    
+                    <p class="hero-subhead">
+                        The world's first AI creative studio that instantly transforms your product photos into high-engagement, conversion-focused UGC video campaigns.
+                    </p>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">10x</span>
+                            <span class="stat-label">Faster Creation</span>
+                        </div>
+                        <div class="stat-separator"></div>
+                        <div class="stat-item">
+                            <span class="stat-value">95%</span>
+                            <span class="stat-label">Engagement</span>
+                        </div>
+                        <div class="stat-separator"></div>
+                        <div class="stat-item">
+                            <span class="stat-value">50k+</span>
+                            <span class="stat-label">Ads Created</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-ctas">
+                        <a href="#builder" class="btn btn-primary">Start Creating Free</a>
+                        <a href="#samples" class="btn btn-secondary">View Examples</a>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- Samples Section -->
+        <section id="samples" class="samples-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Real Results</span>
+                    <h2 class="section-title">See What's Possible</h2>
+                    <p class="section-desc">Explore top-performing creative layouts generated by our studio. High hook rate, high CTR, built to print sales.</p>
+                </div>
+
+                <div class="samples-grid">
+                    <!-- Sample Card 1: Beauty -->
+                    <div class="sample-card">
+                        <div class="sample-video-container">
+                            <img src="assets/sample-beauty.png" alt="Glow Serum Review Ad Sample" class="sample-img">
+                            <div class="video-overlay">
+                                <button class="play-btn" aria-label="Play sample video" data-video="beauty">
+                                    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                            <span class="category-pill beauty-pill">Skincare & Beauty</span>
+                            <span class="ctr-badge">4.8% CTR</span>
+                        </div>
+                        <div class="sample-details">
+                            <h3 class="sample-title">Glow Serum Review</h3>
+                            <p class="sample-subtitle">3-Second Hook: "Stop using moisturizer until..."</p>
+                            <div class="sample-metrics">
+                                <div class="metric">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <span>1.2M Views</span>
+                                </div>
+                                <div class="metric">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                    </svg>
+                                    <span>84K Likes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sample Card 2: Tech -->
+                    <div class="sample-card">
+                        <div class="sample-video-container">
+                            <img src="assets/sample-tech.png" alt="Mechanical Keyboard Unboxing Ad Sample" class="sample-img">
+                            <div class="video-overlay">
+                                <button class="play-btn" aria-label="Play sample video" data-video="tech">
+                                    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                            <span class="category-pill tech-pill">Tech & Productivity</span>
+                            <span class="ctr-badge">5.2% CTR</span>
+                        </div>
+                        <div class="sample-details">
+                            <h3 class="sample-title">Aesthetic Keyboard Unboxing</h3>
+                            <p class="sample-subtitle">3-Second Hook: "This keyboard sounds like rain..."</p>
+                            <div class="sample-metrics">
+                                <div class="metric">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <span>920K Views</span>
+                                </div>
+                                <div class="metric">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                    </svg>
+                                    <span>65K Likes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sample Card 3: Lifestyle -->
+                    <div class="sample-card">
+                        <div class="sample-video-container">
+                            <img src="assets/sample-lifestyle.png" alt="Aesthetic Iced Coffee Pour Sample" class="sample-img">
+                            <div class="video-overlay">
+                                <button class="play-btn" aria-label="Play sample video" data-video="lifestyle">
+                                    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                            <span class="category-pill lifestyle-pill">Food & Lifestyle</span>
+                            <span class="ctr-badge">3.9% CTR</span>
+                        </div>
+                        <div class="sample-details">
+                            <h3 class="sample-title">Cozy Morning Pour</h3>
+                            <p class="sample-subtitle">3-Second Hook: "How to fix your mood under 10 seconds..."</p>
+                            <div class="sample-metrics">
+                                <div class="metric">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <span>1.5M Views</span>
+                                </div>
+                                <div class="metric">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                    </svg>
+                                    <span>110K Likes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Builder Section -->
+        <section id="builder" class="builder-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Creative Sandbox</span>
+                    <h2 class="section-title">UGC Campaign Generator</h2>
+                    <p class="section-desc">Drop your product photo, tell us a bit about it, and let Gemini + Veo synthesize a tailored ad script and video mock instantly.</p>
+                </div>
+
+                <!-- Ad Builder Form Card -->
+                <div class="builder-container">
+                    <form id="ad-builder-form" class="builder-card">
+                        <div class="builder-layout">
+                            
+                            <!-- Left Column: Media & Details -->
+                            <div class="builder-column-left">
+                                <!-- Upload Image Area -->
+                                <div class="form-group">
+                                    <label class="form-label">Product Visual Asset</label>
+                                    <div class="drag-drop-zone" id="drop-zone">
+                                        <input type="file" id="image-upload" accept="image/*" class="file-input">
+                                        <div class="drop-zone-content" id="drop-zone-content">
+                                            <div class="upload-icon">
+                                                <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                                </svg>
+                                            </div>
+                                            <p class="upload-title">Drag & drop your product photo, or <span class="highlight">browse</span></p>
+                                            <p class="upload-hint">Supports PNG, JPG, or WEBP. Max 10MB.</p>
+                                        </div>
+                                        <div class="drop-zone-preview d-none" id="preview-container">
+                                            <img src="" alt="Product Preview" id="image-preview" class="image-preview">
+                                            <button type="button" class="remove-preview-btn" id="remove-preview" aria-label="Remove photo">
+                                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Ad Description Textarea -->
+                                <div class="form-group">
+                                    <div class="label-with-counter">
+                                        <label for="ad-description" class="form-label">Product Pitch & Description</label>
+                                        <span class="char-count"><span id="char-current">0</span>/500</span>
+                                    </div>
+                                    <textarea id="ad-description" name="description" placeholder="Provide details about your product. What makes it unique? What problems does it solve? Who is it for? E.g., 'Eco-friendly double-walled steel coffee mug that keeps drinks hot for 12 hours. Sleek minimalist look for daily commuters.'" maxlength="500" required></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Settings & Target -->
+                            <div class="builder-column-right">
+                                <!-- Platform chips -->
+                                <div class="form-group">
+                                    <label class="form-label">Target Platform</label>
+                                    <div class="chips-container" id="platform-chips">
+                                        <button type="button" class="chip active" data-value="tiktok">TikTok</button>
+                                        <button type="button" class="chip" data-value="instagram">Instagram</button>
+                                        <button type="button" class="chip" data-value="youtube">YouTube</button>
+                                        <button type="button" class="chip" data-value="facebook">Facebook</button>
+                                    </div>
+                                    <input type="hidden" name="platform" id="platform-input" value="tiktok">
+                                </div>
+
+                                <!-- Aspect Ratio Chips -->
+                                <div class="form-group">
+                                    <label class="form-label">Aspect Ratio</label>
+                                    <div class="chips-container" id="ratio-chips">
+                                        <button type="button" class="chip active" data-value="9:16">9:16</button>
+                                        <button type="button" class="chip" data-value="1:1">1:1</button>
+                                        <button type="button" class="chip" data-value="16:9">16:9</button>
+                                    </div>
+                                    <input type="hidden" name="aspectRatio" id="ratio-input" value="9:16">
+                                </div>
+
+                                <!-- Grid for Select Dropdowns -->
+                                <div class="dropdowns-grid">
+                                    <!-- Ad Type -->
+                                    <div class="form-group">
+                                        <label for="ad-type" class="form-label">Ad Style / Angle</label>
+                                        <div class="select-wrapper">
+                                            <select id="ad-type" name="adType">
+                                                <option value="problem-solution">Problem-Solution (Hook-focused)</option>
+                                                <option value="unboxing" selected>Aesthetic Unboxing & ASMR</option>
+                                                <option value="product-demo">Direct Feature Demonstration</option>
+                                                <option value="social-proof">Creator Review & Testimonial</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tone Select -->
+                                    <div class="form-group">
+                                        <label for="ad-tone" class="form-label">Voice Tone</label>
+                                        <div class="select-wrapper">
+                                            <select id="ad-tone" name="tone">
+                                                <option value="aesthetic" selected>Calm & Aesthetic</option>
+                                                <option value="energetic">Energetic & Hyped</option>
+                                                <option value="authentic">Authentic & Conversational</option>
+                                                <option value="humorous">Humorous & Witty</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Email Group -->
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Deliver Results to (Email)</label>
+                                    <div class="input-with-icon">
+                                        <span class="input-icon">
+                                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                                <polyline points="22,6 12,13 2,6"></polyline>
+                                            </svg>
+                                        </span>
+                                        <input type="email" id="email" name="email" placeholder="creator@brand.com" required>
+                                    </div>
+                                </div>
+
+                                <!-- Consent Group -->
+                                <div class="consent-group">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="consent-check" required>
+                                        <span class="checkmark"></span>
+                                        <span class="consent-text">I grant commercial rights to synthesize files and accept the Terms of Service.</span>
+                                    </label>
+                                </div>
+
+                                <!-- Action Button -->
+                                <div class="submit-action-wrapper">
+                                    <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">
+                                        <span>Generate UGC Ad Campaign</span>
+                                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            <polyline points="12 5 19 12 12 19"></polyline>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Loading State -->
+                    <div id="builder-loading-state" class="builder-card d-none">
+                        <div class="loading-content">
+                            <div class="glow-spinner-container">
+                                <div class="glow-spinner"></div>
+                            </div>
+                            <h3 class="loading-title">Submitting Creative Brief...</h3>
+                            <p class="loading-subtitle">Uploading product visual assets and transmitting target parameters to the n8n automation pipeline. Please wait.</p>
+                        </div>
+                    </div>
+
+                    <!-- Success State -->
+                    <div id="builder-success-state" class="builder-card d-none">
+                        <div class="success-content">
+                            <div class="success-icon-wrapper">
+                                <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="success-check-icon">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="success-title">Submission Received</h3>
+                            <p class="success-subtitle">Thank you for submitting your AI UGC ad. You’ll receive the video link at your email shortly.</p>
+                            <div class="success-actions">
+                                <button type="button" class="btn btn-primary" id="create-another-btn">
+                                    <span>Create another ad</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Processing Indicator (Hidden initially) -->
+                <div id="processing-loader" class="processing-card d-none">
+                    <div class="loader-stages">
+                        <div class="spinner-wrapper">
+                            <div class="glow-spinner"></div>
+                            <span class="spinner-percent" id="spinner-progress">0%</span>
+                        </div>
+                        <h3 class="loader-title">Generating Ad Campaign...</h3>
+                        <p class="loader-subtitle">Gemini 3.0 & Veo 3.1 are building your assets.</p>
+                        
+                        <div class="stages-list">
+                            <div class="stage-item active" id="stage-1">
+                                <span class="stage-icon">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                                <span class="stage-text">Analyzing product visual & structure...</span>
+                            </div>
+                            <div class="stage-item" id="stage-2">
+                                <span class="stage-icon">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                                <span class="stage-text">Writing high-converting script concepts (Gemini 3.0)...</span>
+                            </div>
+                            <div class="stage-item" id="stage-3">
+                                <span class="stage-icon">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                                <span class="stage-text">Synthesizing vocal track & audio dynamics...</span>
+                            </div>
+                            <div class="stage-item" id="stage-4">
+                                <span class="stage-icon">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                                <span class="stage-text">Generating visual storyboard and video mockup (Veo 3.1)...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Results Area -->
+                <div id="results-area" class="results-container d-none">
+                    <div class="results-header">
+                        <span class="success-pill">Campaign Generated Successfully</span>
+                        <h3 class="results-title">Your UGC Creative Workspace</h3>
+                        <p class="results-subtitle">Review, edit, and export your AI-generated assets below.</p>
+                    </div>
+
+                    <div class="results-grid">
+                        
+                        <!-- Left: Mock Video Player -->
+                        <div class="results-visual">
+                            <div class="player-wrapper">
+                                <div class="player-ratio-box" id="player-ratio-container">
+                                    
+                                    <!-- Interactive Mock Ad Player -->
+                                    <div class="mock-player" id="interactive-ad-player">
+                                        <!-- Animated video states -->
+                                        <div class="video-slide active" id="slide-hook" style="background-image: url('assets/sample-beauty.png');">
+                                            <div class="caption-overlay">
+                                                <span class="caption-text bubble">Wait, don't scroll! Look at this...</span>
+                                            </div>
+                                        </div>
+                                        <div class="video-slide" id="slide-body" style="background-image: url('assets/sample-beauty.png');">
+                                            <div class="caption-overlay">
+                                                <span class="caption-text bubble">It keeps coffee hot for 12 hours straight!</span>
+                                            </div>
+                                        </div>
+                                        <div class="video-slide" id="slide-cta" style="background-image: url('assets/sample-beauty.png');">
+                                            <div class="caption-overlay">
+                                                <span class="caption-text bubble">Hit the link below to get 15% off! ☕</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Sound simulation indicator -->
+                                        <div class="sound-indicator-bubble" id="sound-toggle">
+                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="icon-sound-on">
+                                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                            </svg>
+                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="icon-sound-off d-none">
+                                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                                <line x1="23" y1="9" x2="17" y2="15"></line>
+                                                <line x1="17" y1="9" x2="23" y2="15"></line>
+                                            </svg>
+                                            <span class="sound-text">AI Voiceover (ON)</span>
+                                        </div>
+
+                                        <!-- Creator UI Mock -->
+                                        <div class="player-creator-ui">
+                                            <div class="creator-profile">
+                                                <div class="creator-avatar">AI</div>
+                                                <div class="creator-info">
+                                                    <span class="creator-name">@gemini_creator</span>
+                                                    <span class="creator-caption">The ultimate daily essential... #UGC #Ad #Aesthetic</span>
+                                                </div>
+                                            </div>
+                                            <div class="player-sidebar-actions">
+                                                <div class="sidebar-action">
+                                                    <div class="action-icon-circle">
+                                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    <span>14.2K</span>
+                                                </div>
+                                                <div class="sidebar-action">
+                                                    <div class="action-icon-circle">
+                                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                                            <path d="M21.99 15.85c-.07-.19-.24-.32-.44-.35L10 14.01V5.5c0-.83-.67-1.5-1.5-1.5S7 4.67 7 5.5v12.28l-4.14-1.92c-.22-.1-.47-.07-.66.08-.18.15-.26.39-.2.62l1.5 5.5c.08.31.36.54.68.54h11.82c1.79 0 3.29-1.34 3.48-3.12l1.01-9.08c.02-.19-.07-.37-.23-.48z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    <span>423</span>
+                                                </div>
+                                                <div class="sidebar-action">
+                                                    <div class="action-icon-circle">
+                                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                                            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    <span>Share</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Player Progress Timeline bar -->
+                                        <div class="player-timeline">
+                                            <div class="timeline-bar-bg">
+                                                <div class="timeline-bar-filled" id="player-progress-bar"></div>
+                                            </div>
+                                            <div class="timeline-ticks">
+                                                <span class="tick active" id="tick-hook">Hook</span>
+                                                <span class="tick" id="tick-body">Body</span>
+                                                <span class="tick" id="tick-cta">CTA</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Script, Ad Copy and Webhook Actions -->
+                        <div class="results-workspace">
+                            
+                            <!-- Tab buttons -->
+                            <div class="workspace-tabs">
+                                <button type="button" class="tab-btn active" data-target="tab-script">Ad Script</button>
+                                <button type="button" class="tab-btn" data-target="tab-copy">Ad Copy</button>
+                                <button type="button" class="tab-btn" data-target="tab-insights">Performance Forecast</button>
+                            </div>
+
+                            <!-- Tab content panels -->
+                            <div class="tab-panels">
+                                
+                                <!-- Tab 1: Script -->
+                                <div class="tab-panel active" id="tab-script">
+                                    <div class="script-timeline">
+                                        <div class="script-step active" data-slide="slide-hook">
+                                            <div class="script-step-header">
+                                                <span class="step-badge hook-badge">0:00 - 0:03 (Hook)</span>
+                                                <span class="audio-badge">ASMR Sound + VO</span>
+                                            </div>
+                                            <p class="scene-desc"><strong>Visual:</strong> Close up of the product being unboxed under soft sunlight. The packaging opens with a satisfying slide sound.</p>
+                                            <p class="voiceover-text">"Wait, don't scroll! If you are a commuter, look at this..."</p>
+                                        </div>
+
+                                        <div class="script-step" data-slide="slide-body">
+                                            <div class="script-step-header">
+                                                <span class="step-badge body-badge">0:03 - 0:12 (Body)</span>
+                                                <span class="audio-badge">Upbeat Lofi + VO</span>
+                                            </div>
+                                            <p class="scene-desc"><strong>Visual:</strong> Pouring steaming hot coffee into the insulated tumbler. The camera focuses on the vacuum-sealed lid snapping shut.</p>
+                                            <p class="voiceover-text">"This double-walled steel mug keeps coffee steaming hot for 12 hours straight. Truly a game changer."</p>
+                                        </div>
+
+                                        <div class="script-step" data-slide="slide-cta">
+                                            <div class="script-step-header">
+                                                <span class="step-badge cta-badge">0:12 - 0:15 (CTA)</span>
+                                                <span class="audio-badge">Lofi Outro + VO</span>
+                                            </div>
+                                            <p class="scene-desc"><strong>Visual:</strong> Satisfied smile while drinking on a subway ride. Overlay logo with discount code.</p>
+                                            <p class="voiceover-text">"Get yours today. Hit the link below to unlock 15% off!"</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tab 2: Copy -->
+                                <div class="tab-panel" id="tab-copy">
+                                    <div class="copy-list">
+                                        <div class="copy-item">
+                                            <div class="copy-item-header">
+                                                <span>Primary Text Option 1</span>
+                                                <button class="btn-copy" data-clipboard-target="copy-p1">Copy</button>
+                                            </div>
+                                            <p class="copy-text" id="copy-p1">☕ Say goodbye to cold coffee. Keep it steaming hot for 12 hours straight. The only commuter mug you'll ever need. Click below to claim 15% off!</p>
+                                        </div>
+                                        <div class="copy-item">
+                                            <div class="copy-item-header">
+                                                <span>Primary Text Option 2 (TikTok Style)</span>
+                                                <button class="btn-copy" data-clipboard-target="copy-p2">Copy</button>
+                                            </div>
+                                            <p class="copy-text" id="copy-p2">This mechanical sound is pure ASMR... but the real magic is keeping it hot all day. 🤯 Get yours while supplies last! #aesthetic #commuter #cozyvibe</p>
+                                        </div>
+                                        <div class="copy-item">
+                                            <div class="copy-item-header">
+                                                <span>Ad Headline</span>
+                                                <button class="btn-copy" data-clipboard-target="copy-h1">Copy</button>
+                                            </div>
+                                            <p class="copy-text" id="copy-h1">Save 15% Off Vacuum Tumbler</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tab 3: Insights -->
+                                <div class="tab-panel" id="tab-insights">
+                                    <div class="insights-container">
+                                        <div class="insight-row">
+                                            <div class="insight-card-mini">
+                                                <span class="insight-label">Estimated CTR</span>
+                                                <span class="insight-val text-success">4.95%</span>
+                                                <div class="mini-bar"><div class="mini-bar-fill" style="width: 85%; background: var(--success);"></div></div>
+                                            </div>
+                                            <div class="insight-card-mini">
+                                                <span class="insight-label">Hook Rate</span>
+                                                <span class="insight-val" style="color: var(--primary-light);">78.2%</span>
+                                                <div class="mini-bar"><div class="mini-bar-fill" style="width: 78%; background: var(--primary-light);"></div></div>
+                                            </div>
+                                        </div>
+                                        <div class="insight-full-card">
+                                            <h4 class="insight-title">Gemini Performance Recommendation</h4>
+                                            <p class="insight-text">Based on unboxing video data in the Tech category, unboxing with ASMR audio yields 42% higher watch times. We highly recommend utilizing the generated sound elements in your final video edit.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Integration, Export and Webhook actions -->
+                            <div class="results-actions">
+                                <button type="button" class="btn btn-secondary btn-export-action" id="download-ad-btn">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    <span>Download UGC Video</span>
+                                </button>
+                                
+                                <button type="button" class="btn btn-primary btn-export-action" id="n8n-webhook-btn">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="16 18 22 12 16 6"></polyline>
+                                        <polyline points="8 6 2 12 8 18"></polyline>
+                                    </svg>
+                                    <span>Send to n8n Workflow</span>
+                                </button>
+                            </div>
+
+                            <div class="reset-campaign-wrapper">
+                                <button type="button" class="reset-link-btn" id="start-over-btn">Create another ad campaign</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <span class="logo-text">UGC<span class="highlight">Studio</span></span>
+                <p class="footer-copy">© 2026 UGC Ad Builder Studio. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#samples">Showcase</a>
+                <a href="#builder">Generator</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal Popup for showcasing examples -->
+    <div class="video-modal d-none" id="video-modal">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-content-wrapper">
+            <button class="modal-close" id="modal-close" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal-body">
+                <div class="modal-video-container">
+                    <video id="modal-video" controls autoplay loop playsinline></video>
+                    <!-- Fallback simulated player if video can't load -->
+                    <div class="simulated-modal-player d-none" id="simulated-modal-player">
+                        <img src="" id="simulated-modal-img" alt="Simulated Video Playback">
+                        <div class="modal-sound-playing">
+                            <span class="bar-playing"></span>
+                            <span class="bar-playing"></span>
+                            <span class="bar-playing"></span>
+                            <span class="bar-playing"></span>
+                        </div>
+                        <div class="simulated-caption-bubble" id="simulated-modal-caption">
+                            Wait, don't scroll! Look at this...
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-info">
+                    <h4 id="modal-title">Sample Ad</h4>
+                    <p id="modal-description">This video simulates a high-performing creative built using UGC Studio.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification for copies and webhook actions -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JS Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

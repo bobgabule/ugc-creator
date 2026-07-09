@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Send POST request to n8n webhook
-        fetch('https://svenlabs.app.n8n.cloud/webhook-test/test', {
+        fetch('https://svenlabs.app.n8n.cloud/webhook/test', {
             method: 'POST',
             body: formData
         })

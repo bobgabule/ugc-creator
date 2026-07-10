@@ -2592,21 +2592,29 @@ select:focus {
 
 .ai-actions-row {
     position: absolute;
-    bottom: 12px;
+    bottom: 0;
     left: 0;
     right: 0;
     display: flex;
     justify-content: center;
     gap: 8px;
     z-index: 10;
-    padding: 0 16px;
+    /* dark scrim so buttons stay readable over any image content */
+    padding: 40px 16px 14px;
+    background: linear-gradient(to top, rgba(8, 9, 15, 0.92) 40%, transparent);
 }
 
 .ai-actions-row .btn {
-    padding: 6px 12px !important;
-    font-size: 0.75rem !important;
+    padding: 8px 14px !important;
+    font-size: 0.78rem !important;
     border-radius: 100px !important;
     box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.ai-actions-row .btn-secondary {
+    background: rgba(40, 42, 58, 0.95) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
 }
 
 /* Video Player Styling in Success State */

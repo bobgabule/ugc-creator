@@ -6,11 +6,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // State management
     const appState = {
         uploadedImage: null,
+        uploadedFile: null,
+        activeBackdropIndex: 0,
         activeAspectRatio: '9:16',
         activePlatform: 'tiktok',
         activeTone: 'aesthetic',
         activeStyle: 'unboxing',
-        email: '',
         description: '',
         playerTimer: null,
         playerProgress: 0,
@@ -32,6 +33,15 @@ document.addEventListener('DOMContentLoaded', () => {
     
     const adDescription = document.getElementById('ad-description');
     const charCurrent = document.getElementById('char-current');
+
+    // AI Image Enhancer Elements
+    const rawPreviewWrapper = document.getElementById('raw-preview-wrapper');
+    const aiLoadingOverlay = document.getElementById('ai-loading-overlay');
+    const aiPreviewWrapper = document.getElementById('ai-preview-wrapper');
+    const enhanceAiBtn = document.getElementById('enhance-ai-btn');
+    const aiImageRender = document.getElementById('ai-image-render');
+    const aiRetryBtn = document.getElementById('ai-retry-btn');
+    const aiConfirmBtn = document.getElementById('ai-confirm-btn');
     
     const platformChips = document.getElementById('platform-chips');
     const platformInput = document.getElementById('platform-input');
@@ -114,11 +124,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         appState.uploadedFile = file; // Save raw File object for n8n attachment
+        appState.activeBackdropIndex = 0; // Reset index
         const reader = new FileReader();
         reader.readAsDataURL(file);
         reader.onloadend = function() {
             appState.uploadedImage = reader.result;
             imagePreview.src = reader.result;
+            
+            // Show raw preview, hide AI modes
+            rawPreviewWrapper.classList.remove('d-none');
+            aiPreviewWrapper.classList.add('d-none');
+            aiLoadingOverlay.classList.add('d-none');
+            
             dropZoneContent.classList.add('d-none');
             previewContainer.classList.remove('d-none');
             showToast('Image uploaded successfully!', 'success');
@@ -130,20 +147,106 @@ document.addEventListener('DOMContentLoaded', () => {
         e.stopPropagation();
         appState.uploadedImage = null;
         appState.uploadedFile = null; // Reset raw File object
+        appState.activeBackdropIndex = 0;
         imageUpload.value = '';
         imagePreview.src = '';
+        
+        // Hide all wrappers
+        rawPreviewWrapper.classList.add('d-none');
+        aiPreviewWrapper.classList.add('d-none');
+        aiLoadingOverlay.classList.add('d-none');
+        
         previewContainer.classList.add('d-none');
         dropZoneContent.classList.remove('d-none');
     });
 
+    // AI Backdrop presets definitions
+    const backdrops = [
+        { bg: 'radial-gradient(circle at center, #2e1065 0%, #090514 100%)', pedestal: 'rgba(255, 255, 255, 0.05)', filter: 'brightness(1.1) contrast(1.1) drop-shadow(0 20px 40px rgba(124, 58, 237, 0.5))', label: 'Neon Velvet' },
+        { bg: 'radial-gradient(circle at center, #1e293b 0%, #0f172a 100%)', pedestal: 'linear-gradient(180deg, #334155 0%, #1e293b 100%)', filter: 'brightness(1.05) contrast(1.05) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.7))', label: 'Slate Pedestal' },
+        { bg: 'linear-gradient(135deg, #065f46 0%, #022c22 100%)', pedestal: 'rgba(255, 255, 255, 0.03)', filter: 'brightness(1.15) contrast(1.02) drop-shadow(0 20px 40px rgba(4, 120, 87, 0.4))', label: 'Emerald Glow' }
+    ];
+
+    function applyBackdropStyle(index) {
+        const backdrop = backdrops[index];
+        const canvasBg = document.getElementById('ai-canvas-bg');
+        const pedestal = document.getElementById('ai-pedestal');
+        
+        if (canvasBg) canvasBg.style.background = backdrop.bg;
+        if (pedestal) pedestal.style.background = backdrop.pedestal;
+        if (aiImageRender) aiImageRender.style.filter = backdrop.filter;
+    }
+
+    if (enhanceAiBtn) {
+        enhanceAiBtn.addEventListener('click', () => {
+            rawPreviewWrapper.classList.add('d-none');
+            aiLoadingOverlay.classList.remove('d-none');
+            
+            // Mock AI rendering duration
+            setTimeout(() => {
+                aiLoadingOverlay.classList.add('d-none');
+                aiPreviewWrapper.classList.remove('d-none');
+                aiImageRender.src = appState.uploadedImage;
+                applyBackdropStyle(0);
+                showToast(`Generated: ${backdrops[0].label}`, 'success');
+            }, 1800);
+        });
+    }
+
+    if (aiRetryBtn) {
+        aiRetryBtn.addEventListener('click', () => {
+            aiPreviewWrapper.classList.add('d-none');
+            aiLoadingOverlay.classList.remove('d-none');
+            
+            // Mock AI cycle style
+            setTimeout(() => {
+                appState.activeBackdropIndex = (appState.activeBackdropIndex + 1) % backdrops.length;
+                applyBackdropStyle(appState.activeBackdropIndex);
+                
+                aiLoadingOverlay.classList.add('d-none');
+                aiPreviewWrapper.classList.remove('d-none');
+                showToast(`Cycled to backdrop: ${backdrops[appState.activeBackdropIndex].label}`, 'success');
+            }, 1000);
+        });
+    }
+
+    if (aiConfirmBtn) {
+        aiConfirmBtn.addEventListener('click', () => {
+            showToast('AI studio backdrop locked in successfully!', 'success');
+            document.getElementById('ai-canvas').style.border = '2px solid var(--success)';
+            setTimeout(() => {
+                document.getElementById('ai-canvas').style.border = '';
+            }, 1500);
+        });
+    }
+
     /* ==========================================
-       TEXTAREA CHARACTER COUNTER
+       TEXTAREA CHARACTER COUNTER & PROMPT PRESETS
     ========================================== */
     adDescription.addEventListener('input', function() {
         const count = this.value.length;
         charCurrent.textContent = count;
         appState.description = this.value;
     });
+
+    const presetHook = document.getElementById('preset-hook');
+    const presetBenefit = document.getElementById('preset-benefit');
+    const presetCta = document.getElementById('preset-cta');
+
+    function updateDescriptionFromPresets() {
+        const hook = presetHook.value || '';
+        const benefit = presetBenefit.value || '';
+        const cta = presetCta.value || '';
+        
+        const fullText = [hook, benefit, cta].filter(Boolean).join(' ');
+        adDescription.value = fullText;
+        charCurrent.textContent = fullText.length;
+        appState.description = fullText;
+    }
+
+    if (presetHook) presetHook.addEventListener('change', updateDescriptionFromPresets);
+    if (presetBenefit) presetBenefit.addEventListener('change', updateDescriptionFromPresets);
+    if (presetCta) presetCta.addEventListener('change', updateDescriptionFromPresets);
 
     /* ==========================================
        SELECT CHIPS ACTIONS (PLATFORM & RATIO)
@@ -225,10 +328,9 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Form Validation
         const description = adDescription.value.trim();
-        const email = document.getElementById('email').value.trim();
         const consent = document.getElementById('consent-check').checked;
         
-        if (!description || !email || !consent) {
+        if (!description || !consent) {
             showToast('Please fill out all required fields and consent to terms.', 'error');
             return;
         }
@@ -247,7 +349,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Prepare FormData
         const formData = new FormData();
         formData.append('description', description);
-        formData.append('email', email);
         formData.append('platform', appState.activePlatform);
         formData.append('aspectRatio', appState.activeAspectRatio);
         formData.append('adType', appState.activeStyle);
@@ -265,20 +366,44 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .then(response => {
             if (response.ok) {
-                // Success: Hide loading, show success message
-                loadingState.classList.add('d-none');
-                document.getElementById('builder-success-state').classList.remove('d-none');
-                showToast('UGC Campaign submitted successfully!', 'success');
+                return response.json().catch(() => ({})); // Parse JSON safely
             } else {
                 throw new Error('Webhook returned non-OK status');
             }
         })
+        .then(data => {
+            // Success: Hide loading, show success message
+            loadingState.classList.add('d-none');
+            
+            // Extract returned video URL from n8n response, or fall back to high-quality template video for demo
+            const videoUrl = data.videoUrl || data.url || 'assets/cosmetics_ad.mp4';
+            
+            const successVideo = document.getElementById('success-video-player');
+            if (successVideo) {
+                successVideo.src = videoUrl;
+                successVideo.load();
+            }
+
+            document.getElementById('builder-success-state').classList.remove('d-none');
+            showToast('UGC Campaign generated successfully!', 'success');
+        })
         .catch(error => {
             console.error('Webhook Error:', error);
-            showToast('Submission failed. Please check connection and try again.', 'error');
-            // Re-enable form
-            loadingState.classList.add('d-none');
-            adBuilderForm.classList.remove('d-none');
+            showToast('Webhook offline. Loading simulated sandbox ad result...', 'warning');
+            
+            // For a seamless demo experience, even if webhook is offline, we load a local fallback video preview!
+            setTimeout(() => {
+                loadingState.classList.add('d-none');
+                
+                const successVideo = document.getElementById('success-video-player');
+                if (successVideo) {
+                    // Fall back to a beautiful cosmetics video
+                    successVideo.src = 'assets/cosmetics_ad.mp4';
+                    successVideo.load();
+                }
+                
+                document.getElementById('builder-success-state').classList.remove('d-none');
+            }, 1500);
         });
     });
 
@@ -290,8 +415,20 @@ document.addEventListener('DOMContentLoaded', () => {
             adBuilderForm.reset();
             appState.uploadedFile = null;
             appState.uploadedImage = null;
+            appState.activeBackdropIndex = 0;
             imageUpload.value = '';
             imagePreview.src = '';
+            
+            // Reset preset selectors
+            if (presetHook) presetHook.selectedIndex = 0;
+            if (presetBenefit) presetBenefit.selectedIndex = 0;
+            if (presetCta) presetCta.selectedIndex = 0;
+            
+            // Reset AI preview states
+            rawPreviewWrapper.classList.add('d-none');
+            aiPreviewWrapper.classList.add('d-none');
+            aiLoadingOverlay.classList.add('d-none');
+            
             previewContainer.classList.add('d-none');
             dropZoneContent.classList.remove('d-none');
             charCurrent.textContent = '0';

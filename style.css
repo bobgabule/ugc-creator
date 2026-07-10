@@ -2334,3 +2334,172 @@ select:focus {
     padding: 16px;
     border-radius: var(--radius-md);
 }
+
+/* ----------------------------------------------------
+   PROMPT BUILDER & AI IMAGE ENHANCER STYLE LAYOUTS
+---------------------------------------------------- */
+
+/* Script presets builder grid */
+.script-presets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+    .script-presets-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.preset-select {
+    cursor: pointer;
+    font-size: 0.8rem !important;
+}
+
+/* AI Image Enhancer Styles */
+.ai-enhance-bar {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.ai-enhance-bar button {
+    background: rgba(18, 19, 32, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: var(--transition-snappy);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.ai-enhance-bar button:hover {
+    background: var(--primary);
+    border-color: var(--primary-light);
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+}
+
+/* AI Loading Overlay */
+.ai-loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(7, 7, 12, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    z-index: 15;
+}
+
+.ai-loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(99, 102, 241, 0.1);
+    border-top-color: var(--primary-light);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+}
+
+.ai-loading-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* AI Product Canvas with Pedestal */
+.ai-canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-canvas-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    transition: background 0.5s ease;
+}
+
+.ai-pedestal {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+    transition: all 0.5s ease;
+}
+
+#ai-image-render {
+    position: relative;
+    z-index: 3;
+    max-height: 140px;
+    object-fit: contain;
+    transition: filter 0.5s ease;
+}
+
+.ai-actions-row {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    z-index: 10;
+    padding: 0 16px;
+}
+
+.ai-actions-row .btn {
+    padding: 6px 12px !important;
+    font-size: 0.75rem !important;
+    border-radius: 100px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* Video Player Styling in Success State */
+.success-video-wrapper {
+    width: 100%;
+    max-width: 400px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    margin: 20px auto;
+    background: #000000;
+}
+
+.success-video-wrapper video {
+    width: 100%;
+    display: block;
+    max-height: 360px;
+    object-fit: contain;
+}

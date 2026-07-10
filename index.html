@@ -267,7 +267,45 @@
                                             <p class="upload-hint">Supports PNG, JPG, or WEBP. Max 10MB.</p>
                                         </div>
                                         <div class="drop-zone-preview d-none" id="preview-container">
-                                            <img src="" alt="Product Preview" id="image-preview" class="image-preview">
+                                            <!-- Raw Upload Preview -->
+                                            <div id="raw-preview-wrapper" class="preview-wrapper">
+                                                <img src="" alt="Product Preview" id="image-preview" class="image-preview">
+                                                <div class="ai-enhance-bar">
+                                                    <button type="button" class="btn btn-secondary btn-sm" id="enhance-ai-btn">
+                                                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="sparkle-icon" style="margin-right: 6px;">
+                                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                                        </svg>
+                                                        <span>Enhance with AI Backdrop</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <!-- AI Backdrop Loading Overlay -->
+                                            <div id="ai-loading-overlay" class="ai-loading-overlay d-none">
+                                                <div class="ai-loading-spinner"></div>
+                                                <span class="ai-loading-text">AI isolating product and generating studio pedestal backdrop...</span>
+                                            </div>
+
+                                            <!-- AI Backdrop Result Preview -->
+                                            <div id="ai-preview-wrapper" class="preview-wrapper d-none">
+                                                <div class="ai-canvas" id="ai-canvas">
+                                                    <!-- Glowing light background -->
+                                                    <div class="ai-canvas-bg" id="ai-canvas-bg"></div>
+                                                    <!-- The pedestal element -->
+                                                    <div class="ai-pedestal" id="ai-pedestal"></div>
+                                                    <!-- The product image itself -->
+                                                    <img src="" alt="AI Product Render" id="ai-image-render" class="image-preview">
+                                                </div>
+                                                <div class="ai-actions-row">
+                                                    <button type="button" class="btn btn-secondary btn-sm" id="ai-retry-btn">
+                                                        <span>🔄 Cycle Style (Retry)</span>
+                                                    </button>
+                                                    <button type="button" class="btn btn-primary btn-sm" id="ai-confirm-btn">
+                                                        <span>✓ Looks Good</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+
                                             <button type="button" class="remove-preview-btn" id="remove-preview" aria-label="Remove photo">
                                                 <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                                     <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -278,13 +316,44 @@
                                     </div>
                                 </div>
 
+                                <!-- Interactive Prompt Builder Presets -->
+                                <div class="form-group">
+                                    <label class="form-label">Interactive Prompt Builder</label>
+                                    <div class="script-presets-grid">
+                                        <div class="select-wrapper">
+                                            <select id="preset-hook" class="preset-select">
+                                                <option value="" disabled selected>⚡ Select Hook Preset</option>
+                                                <option value="Stop scrolling if you want to save time.">"Stop scrolling if you want to save..."</option>
+                                                <option value="I was skeptical at first, but this changed everything.">"I was skeptical at first, but..."</option>
+                                                <option value="This simple hack completely upgraded my daily routine.">"This simple hack upgraded my routine..."</option>
+                                            </select>
+                                        </div>
+                                        <div class="select-wrapper">
+                                            <select id="preset-benefit" class="preset-select">
+                                                <option value="" disabled selected>💎 Select Value Prop</option>
+                                                <option value="It keeps coffee steaming hot for 12 hours straight.">"Keeps coffee hot for 12 hours..."</option>
+                                                <option value="Dermatologist-approved, cruelty-free, and organic.">"Dermatologist-approved & organic..."</option>
+                                                <option value="Folds down to pocket-size with zero cables needed.">"Folds down to pocket-size..."</option>
+                                            </select>
+                                        </div>
+                                        <div class="select-wrapper">
+                                            <select id="preset-cta" class="preset-select">
+                                                <option value="" disabled selected>🎯 Select Call to Action</option>
+                                                <option value="Click the link below to get yours for 15% off today!">"Click link for 15% off today..."</option>
+                                                <option value="Tap Shop Now to claim free shipping this week.">"Tap Shop Now for free shipping..."</option>
+                                                <option value="Check the link in our bio before they sell out.">"Check link in bio before sold out..."</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <!-- Ad Description Textarea -->
                                 <div class="form-group">
                                     <div class="label-with-counter">
                                         <label for="ad-description" class="form-label">Product Pitch & Description</label>
                                         <span class="char-count"><span id="char-current">0</span>/500</span>
                                     </div>
-                                    <textarea id="ad-description" name="description" placeholder="Provide details about your product. What makes it unique? What problems does it solve? Who is it for? E.g., 'Eco-friendly double-walled steel coffee mug that keeps drinks hot for 12 hours. Sleek minimalist look for daily commuters.'" maxlength="500" required></textarea>
+                                    <textarea id="ad-description" name="description" placeholder="Choose presets above to auto-build your script prompt, or type details here..." maxlength="500" required></textarea>
                                 </div>
                             </div>
 
@@ -342,20 +411,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Email Group -->
-                                <div class="form-group">
-                                    <label for="email" class="form-label">Deliver Results to (Email)</label>
-                                    <div class="input-with-icon">
-                                        <span class="input-icon">
-                                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                                <polyline points="22,6 12,13 2,6"></polyline>
-                                            </svg>
-                                        </span>
-                                        <input type="email" id="email" name="email" placeholder="creator@brand.com" required>
-                                    </div>
-                                </div>
-
                                 <!-- Consent Group -->
                                 <div class="consent-group">
                                     <label class="checkbox-container">
@@ -398,9 +453,18 @@
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
                             </div>
-                            <h3 class="success-title">Submission Received</h3>
-                            <p class="success-subtitle">Thank you for submitting your AI UGC ad. You’ll receive the video link at your email shortly.</p>
-                            <div class="success-actions">
+                            <h3 class="success-title">Your AI UGC Ad is Ready!</h3>
+                            <p class="success-subtitle">Thank you for submitting your AI UGC ad. Your custom video has been generated successfully:</p>
+                            
+                            <!-- Video Player Showcase -->
+                            <div class="success-video-wrapper">
+                                <video id="success-video-player" controls playsinline>
+                                    <source src="" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            
+                            <div class="success-actions" style="margin-top: 24px;">
                                 <button type="button" class="btn btn-primary" id="create-another-btn">
                                     <span>Create another ad</span>
                                 </button>

@@ -246,189 +246,208 @@
                 <!-- Ad Builder Form Card -->
                 <div class="builder-container">
                     <form id="ad-builder-form" class="builder-card">
-                        <div class="builder-layout">
-                            
-                            <!-- Left Column: Media & Details -->
-                            <div class="builder-column-left">
-                                <!-- Upload Image Area -->
-                                <div class="form-group">
-                                    <label class="form-label">Product Visual Asset</label>
-                                    <div class="drag-drop-zone" id="drop-zone">
-                                        <input type="file" id="image-upload" accept="image/*" class="file-input">
-                                        <div class="drop-zone-content" id="drop-zone-content">
-                                            <div class="upload-icon">
-                                                <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                                    <polyline points="21 15 16 10 5 21"></polyline>
-                                                </svg>
-                                            </div>
-                                            <p class="upload-title">Drag & drop your product photo, or <span class="highlight">browse</span></p>
-                                            <p class="upload-hint">Supports PNG, JPG, or WEBP. Max 10MB.</p>
-                                        </div>
-                                        <div class="drop-zone-preview d-none" id="preview-container">
-                                            <!-- Raw Upload Preview -->
-                                            <div id="raw-preview-wrapper" class="preview-wrapper">
-                                                <img src="" alt="Product Preview" id="image-preview" class="image-preview">
-                                                <div class="ai-enhance-bar">
-                                                    <button type="button" class="btn btn-secondary btn-sm" id="enhance-ai-btn">
-                                                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="sparkle-icon" style="margin-right: 6px;">
-                                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                                                        </svg>
-                                                        <span>Enhance with AI Backdrop</span>
-                                                    </button>
-                                                </div>
-                                            </div>
 
-                                            <!-- AI Backdrop Loading Overlay -->
-                                            <div id="ai-loading-overlay" class="ai-loading-overlay d-none">
-                                                <div class="ai-loading-spinner"></div>
-                                                <span class="ai-loading-text">AI isolating product and generating studio pedestal backdrop...</span>
-                                            </div>
-
-                                            <!-- AI Backdrop Result Preview -->
-                                            <div id="ai-preview-wrapper" class="preview-wrapper d-none">
-                                                <div class="ai-canvas" id="ai-canvas">
-                                                    <!-- Glowing light background -->
-                                                    <div class="ai-canvas-bg" id="ai-canvas-bg"></div>
-                                                    <!-- The pedestal element -->
-                                                    <div class="ai-pedestal" id="ai-pedestal"></div>
-                                                    <!-- The product image itself -->
-                                                    <img src="" alt="AI Product Render" id="ai-image-render" class="image-preview">
-                                                </div>
-                                                <div class="ai-actions-row">
-                                                    <button type="button" class="btn btn-secondary btn-sm" id="ai-retry-btn">
-                                                        <span>🔄 Cycle Style (Retry)</span>
-                                                    </button>
-                                                    <button type="button" class="btn btn-primary btn-sm" id="ai-confirm-btn">
-                                                        <span>✓ Looks Good</span>
-                                                    </button>
-                                                </div>
-                                            </div>
-
-                                            <button type="button" class="remove-preview-btn" id="remove-preview" aria-label="Remove photo">
-                                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                                                </svg>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Interactive Prompt Builder Presets -->
-                                <div class="form-group">
-                                    <label class="form-label">Interactive Prompt Builder</label>
-                                    <div class="script-presets-grid">
-                                        <div class="select-wrapper">
-                                            <select id="preset-hook" class="preset-select">
-                                                <option value="" disabled selected>⚡ Select Hook Preset</option>
-                                                <option value="Stop scrolling if you want to save time.">"Stop scrolling if you want to save..."</option>
-                                                <option value="I was skeptical at first, but this changed everything.">"I was skeptical at first, but..."</option>
-                                                <option value="This simple hack completely upgraded my daily routine.">"This simple hack upgraded my routine..."</option>
-                                            </select>
-                                        </div>
-                                        <div class="select-wrapper">
-                                            <select id="preset-benefit" class="preset-select">
-                                                <option value="" disabled selected>💎 Select Value Prop</option>
-                                                <option value="It keeps coffee steaming hot for 12 hours straight.">"Keeps coffee hot for 12 hours..."</option>
-                                                <option value="Dermatologist-approved, cruelty-free, and organic.">"Dermatologist-approved & organic..."</option>
-                                                <option value="Folds down to pocket-size with zero cables needed.">"Folds down to pocket-size..."</option>
-                                            </select>
-                                        </div>
-                                        <div class="select-wrapper">
-                                            <select id="preset-cta" class="preset-select">
-                                                <option value="" disabled selected>🎯 Select Call to Action</option>
-                                                <option value="Click the link below to get yours for 15% off today!">"Click link for 15% off today..."</option>
-                                                <option value="Tap Shop Now to claim free shipping this week.">"Tap Shop Now for free shipping..."</option>
-                                                <option value="Check the link in our bio before they sell out.">"Check link in bio before sold out..."</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Ad Description Textarea -->
-                                <div class="form-group">
-                                    <div class="label-with-counter">
-                                        <label for="ad-description" class="form-label">Product Pitch & Description</label>
-                                        <span class="char-count"><span id="char-current">0</span>/500</span>
-                                    </div>
-                                    <textarea id="ad-description" name="description" placeholder="Choose presets above to auto-build your script prompt, or type details here..." maxlength="500" required></textarea>
+                        <!-- ============ STEP 1: GENERATE IMAGE ============ -->
+                        <div class="builder-step" id="step-1">
+                            <div class="step-header">
+                                <span class="step-num">1</span>
+                                <div class="step-heading">
+                                    <h3 class="step-title">Generate Your Scene Image</h3>
+                                    <p class="step-desc">Upload your product, describe the scene, and generate the AI image. Retry until you're happy with it.</p>
                                 </div>
                             </div>
 
-                            <!-- Right Column: Settings & Target -->
-                            <div class="builder-column-right">
-                                <!-- Platform chips -->
-                                <div class="form-group">
-                                    <label class="form-label">Target Platform</label>
-                                    <div class="chips-container" id="platform-chips">
-                                        <button type="button" class="chip active" data-value="tiktok">TikTok</button>
-                                        <button type="button" class="chip" data-value="instagram">Instagram</button>
-                                        <button type="button" class="chip" data-value="youtube">YouTube</button>
-                                        <button type="button" class="chip" data-value="facebook">Facebook</button>
-                                    </div>
-                                    <input type="hidden" name="platform" id="platform-input" value="tiktok">
-                                </div>
-
-                                <!-- Aspect Ratio Chips -->
-                                <div class="form-group">
-                                    <label class="form-label">Aspect Ratio</label>
-                                    <div class="chips-container" id="ratio-chips">
-                                        <button type="button" class="chip active" data-value="9:16">9:16</button>
-                                        <button type="button" class="chip" data-value="1:1">1:1</button>
-                                        <button type="button" class="chip" data-value="16:9">16:9</button>
-                                    </div>
-                                    <input type="hidden" name="aspectRatio" id="ratio-input" value="9:16">
-                                </div>
-
-                                <!-- Grid for Select Dropdowns -->
-                                <div class="dropdowns-grid">
-                                    <!-- Ad Type -->
+                            <div class="builder-layout">
+                                <!-- Left: upload + generated preview -->
+                                <div class="builder-column-left">
                                     <div class="form-group">
-                                        <label for="ad-type" class="form-label">Ad Style / Angle</label>
-                                        <div class="select-wrapper">
-                                            <select id="ad-type" name="adType">
-                                                <option value="problem-solution">Problem-Solution (Hook-focused)</option>
-                                                <option value="unboxing" selected>Aesthetic Unboxing & ASMR</option>
-                                                <option value="product-demo">Direct Feature Demonstration</option>
-                                                <option value="social-proof">Creator Review & Testimonial</option>
-                                            </select>
+                                        <label class="form-label">Product Visual Asset</label>
+                                        <div class="drag-drop-zone" id="drop-zone">
+                                            <input type="file" id="image-upload" accept="image/*" class="file-input">
+                                            <div class="drop-zone-content" id="drop-zone-content">
+                                                <div class="upload-icon">
+                                                    <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                                        <polyline points="21 15 16 10 5 21"></polyline>
+                                                    </svg>
+                                                </div>
+                                                <p class="upload-title">Drag & drop your product photo, or <span class="highlight">browse</span></p>
+                                                <p class="upload-hint">Supports PNG, JPG, or WEBP. Max 10MB.</p>
+                                            </div>
+                                            <div class="drop-zone-preview d-none" id="preview-container">
+                                                <div id="raw-preview-wrapper" class="preview-wrapper">
+                                                    <img src="" alt="Product Preview" id="image-preview" class="image-preview">
+                                                </div>
+
+                                                <div id="ai-loading-overlay" class="ai-loading-overlay d-none">
+                                                    <div class="ai-loading-spinner"></div>
+                                                    <span class="ai-loading-text">Generating your AI image from the description... this can take up to a minute.</span>
+                                                </div>
+
+                                                <div id="ai-preview-wrapper" class="preview-wrapper d-none">
+                                                    <div class="ai-canvas" id="ai-canvas">
+                                                        <img src="" alt="AI Generated Image" id="ai-image-render" class="image-preview">
+                                                    </div>
+                                                    <div class="ai-actions-row">
+                                                        <button type="button" class="btn btn-secondary btn-sm" id="ai-retry-btn">
+                                                            <span>🔄 Retry</span>
+                                                        </button>
+                                                        <button type="button" class="btn btn-primary btn-sm" id="ai-confirm-btn">
+                                                            <span>✓ Use This Image</span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                <button type="button" class="remove-preview-btn" id="remove-preview" aria-label="Remove photo">
+                                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right: image description + framing + promo -->
+                                <div class="builder-column-right">
+                                    <div class="form-group">
+                                        <div class="label-with-counter">
+                                            <label for="ad-description" class="form-label">Image Description</label>
+                                            <span class="char-count"><span id="char-current">0</span>/500</span>
+                                        </div>
+                                        <textarea id="ad-description" name="description" placeholder="Describe the scene to generate, e.g. a 25-year old blonde model holding the essential oil in a bright bathroom..." maxlength="500" required></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Aspect Ratio</label>
+                                        <div class="chips-container" id="ratio-chips">
+                                            <button type="button" class="chip active" data-value="9:16">9:16</button>
+                                            <button type="button" class="chip" data-value="1:1">1:1</button>
+                                            <button type="button" class="chip" data-value="16:9">16:9</button>
+                                        </div>
+                                        <input type="hidden" name="aspectRatio" id="ratio-input" value="9:16">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="label-with-counter">
+                                            <label for="promo-text" class="form-label">Promo Banner Text <span class="label-optional">(optional)</span></label>
+                                            <span class="char-count"><span id="promo-char-current">0</span>/120</span>
+                                        </div>
+                                        <input type="text" id="promo-text" name="promoText" class="promo-text-input" maxlength="120" placeholder="e.g. BOTOX® 40 + 20 free · JUVÉDERM® Buy 2, Get 1">
+                                        <div class="promo-placement-row">
+                                            <span class="promo-placement-label">Placement:</span>
+                                            <div class="chips-container" id="promo-placement-chips">
+                                                <button type="button" class="chip active" data-value="top">Top</button>
+                                                <button type="button" class="chip" data-value="bottom">Bottom</button>
+                                            </div>
+                                            <input type="hidden" name="promoPlacement" id="promo-placement-input" value="top">
+                                        </div>
+                                        <div class="promo-banner-preview d-none" id="promo-banner-preview">
+                                            <span id="promo-banner-text"></span>
                                         </div>
                                     </div>
 
-                                    <!-- Tone Select -->
+                                    <div class="submit-action-wrapper">
+                                        <button type="button" class="btn btn-primary btn-submit" id="enhance-ai-btn">
+                                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                            </svg>
+                                            <span>Generate Image</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ============ STEP 2: GENERATE VIDEO ============ -->
+                        <div class="builder-step is-locked" id="step-2">
+                            <div class="step-lock-overlay" id="step-2-lock">
+                                <span>🔒 Approve your image in Step 1 to unlock video generation</span>
+                            </div>
+                            <div class="step-header">
+                                <span class="step-num">2</span>
+                                <div class="step-heading">
+                                    <h3 class="step-title">Bring It to Life as Video</h3>
+                                    <p class="step-desc">Describe the action and set the vibe. Veo animates your approved image into a UGC ad.</p>
+                                </div>
+                            </div>
+
+                            <div class="builder-layout">
+                                <!-- Left: approved image + action description -->
+                                <div class="builder-column-left">
                                     <div class="form-group">
-                                        <label for="ad-tone" class="form-label">Voice Tone</label>
-                                        <div class="select-wrapper">
-                                            <select id="ad-tone" name="tone">
-                                                <option value="aesthetic" selected>Calm & Aesthetic</option>
-                                                <option value="energetic">Energetic & Hyped</option>
-                                                <option value="authentic">Authentic & Conversational</option>
-                                                <option value="humorous">Humorous & Witty</option>
-                                            </select>
+                                        <label class="form-label">Approved Image</label>
+                                        <div class="approved-image-frame d-none" id="approved-image-frame">
+                                            <img alt="Approved image" id="approved-image-thumb">
                                         </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="label-with-counter">
+                                            <label for="video-description" class="form-label">Video Action / Motion</label>
+                                            <span class="char-count"><span id="video-char-current">0</span>/500</span>
+                                        </div>
+                                        <textarea id="video-description" name="videoDescription" placeholder="Describe what happens, e.g. she smiles, applies a drop to her wrist, then holds the bottle up to camera..." maxlength="500"></textarea>
                                     </div>
                                 </div>
 
-                                <!-- Consent Group -->
-                                <div class="consent-group">
-                                    <label class="checkbox-container">
-                                        <input type="checkbox" id="consent-check" required>
-                                        <span class="checkmark"></span>
-                                        <span class="consent-text">I grant commercial rights to synthesize files and accept the Terms of Service.</span>
-                                    </label>
-                                </div>
+                                <!-- Right: platform, style, tone, consent, submit -->
+                                <div class="builder-column-right">
+                                    <div class="form-group">
+                                        <label class="form-label">Target Platform</label>
+                                        <div class="chips-container" id="platform-chips">
+                                            <button type="button" class="chip active" data-value="tiktok">TikTok</button>
+                                            <button type="button" class="chip" data-value="instagram">Instagram</button>
+                                            <button type="button" class="chip" data-value="youtube">YouTube</button>
+                                            <button type="button" class="chip" data-value="facebook">Facebook</button>
+                                        </div>
+                                        <input type="hidden" name="platform" id="platform-input" value="tiktok">
+                                    </div>
 
-                                <!-- Action Button -->
-                                <div class="submit-action-wrapper">
-                                    <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">
-                                        <span>Generate UGC Ad Campaign</span>
-                                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                                            <polyline points="12 5 19 12 12 19"></polyline>
-                                        </svg>
-                                    </button>
+                                    <div class="dropdowns-grid">
+                                        <div class="form-group">
+                                            <label for="ad-type" class="form-label">Ad Style / Angle</label>
+                                            <div class="select-wrapper">
+                                                <select id="ad-type" name="adType">
+                                                    <option value="problem-solution">Problem-Solution (Hook-focused)</option>
+                                                    <option value="unboxing" selected>Aesthetic Unboxing & ASMR</option>
+                                                    <option value="product-demo">Direct Feature Demonstration</option>
+                                                    <option value="social-proof">Creator Review & Testimonial</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="ad-tone" class="form-label">Voice Tone</label>
+                                            <div class="select-wrapper">
+                                                <select id="ad-tone" name="tone">
+                                                    <option value="aesthetic" selected>Calm & Aesthetic</option>
+                                                    <option value="energetic">Energetic & Hyped</option>
+                                                    <option value="authentic">Authentic & Conversational</option>
+                                                    <option value="humorous">Humorous & Witty</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="consent-group">
+                                        <label class="checkbox-container">
+                                            <input type="checkbox" id="consent-check" required>
+                                            <span class="checkmark"></span>
+                                            <span class="consent-text">I grant commercial rights to synthesize files and accept the Terms of Service.</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="submit-action-wrapper">
+                                        <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">
+                                            <span>Generate UGC Video</span>
+                                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                <polyline points="12 5 19 12 12 19"></polyline>
+                                            </svg>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>

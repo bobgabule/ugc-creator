@@ -867,7 +867,7 @@ section {
 }
 
 /* Inputs & Textareas */
-textarea, input[type="email"] {
+textarea, input[type="email"], .promo-text-input {
     background: rgba(0, 0, 0, 0.2);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
@@ -884,10 +884,129 @@ textarea {
     resize: vertical;
 }
 
-textarea:focus, input[type="email"]:focus {
+textarea:focus, input[type="email"]:focus, .promo-text-input:focus {
     border-color: var(--primary-light);
     background: rgba(0, 0, 0, 0.3);
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* Promo banner controls */
+.promo-text-input {
+    width: 100%;
+}
+
+.label-optional {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 0.8em;
+}
+
+.promo-placement-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.promo-placement-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.promo-banner-preview {
+    margin-top: 10px;
+    padding: 10px 16px;
+    background: #f6f1ea;
+    color: #1a1a1a;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Two-step builder flow */
+.builder-step {
+    position: relative;
+    padding-top: 28px;
+    margin-top: 28px;
+    border-top: 1px solid var(--border-color);
+}
+
+.builder-step:first-child {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: none;
+}
+
+.step-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.step-num {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-title {
+    font-size: 1.15rem;
+    margin: 0 0 4px;
+}
+
+.step-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Locked step: dimmed + non-interactive until image approved */
+.builder-step.is-locked {
+    opacity: 0.55;
+}
+
+.builder-step.is-locked .builder-layout {
+    pointer-events: none;
+    filter: grayscale(0.4);
+}
+
+.step-lock-overlay {
+    display: none;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.builder-step.is-locked .step-lock-overlay {
+    display: block;
+}
+
+.approved-image-frame {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 2px solid var(--success);
+    max-width: 220px;
+}
+
+.approved-image-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 /* Select wrapper styling */
@@ -965,7 +1084,7 @@ select:focus {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 220px;
+    min-height: 460px;
 }
 
 .builder-column-left textarea {
@@ -2431,6 +2550,8 @@ select:focus {
     display: flex;
     align-items: center;
     justify-content: center;
+    /* leave room for the Retry / Use This Image buttons pinned at the bottom */
+    padding-bottom: 56px;
 }
 
 .ai-canvas-bg {
@@ -2461,7 +2582,10 @@ select:focus {
 #ai-image-render {
     position: relative;
     z-index: 3;
-    max-height: 140px;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
     object-fit: contain;
     transition: filter 0.5s ease;
 }

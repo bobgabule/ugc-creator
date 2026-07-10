@@ -160,63 +160,90 @@ document.addEventListener('DOMContentLoaded', () => {
         dropZoneContent.classList.remove('d-none');
     });
 
-    // AI Backdrop presets definitions
-    const backdrops = [
-        { bg: 'radial-gradient(circle at center, #2e1065 0%, #090514 100%)', pedestal: 'rgba(255, 255, 255, 0.05)', filter: 'brightness(1.1) contrast(1.1) drop-shadow(0 20px 40px rgba(124, 58, 237, 0.5))', label: 'Neon Velvet' },
-        { bg: 'radial-gradient(circle at center, #1e293b 0%, #0f172a 100%)', pedestal: 'linear-gradient(180deg, #334155 0%, #1e293b 100%)', filter: 'brightness(1.05) contrast(1.05) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.7))', label: 'Slate Pedestal' },
-        { bg: 'linear-gradient(135deg, #065f46 0%, #022c22 100%)', pedestal: 'rgba(255, 255, 255, 0.03)', filter: 'brightness(1.15) contrast(1.02) drop-shadow(0 20px 40px rgba(4, 120, 87, 0.4))', label: 'Emerald Glow' }
-    ];
+    // n8n webhook endpoints
+    const WEBHOOK_BASE = 'https://svenlabs.app.n8n.cloud/webhook';
 
-    function applyBackdropStyle(index) {
-        const backdrop = backdrops[index];
-        const canvasBg = document.getElementById('ai-canvas-bg');
-        const pedestal = document.getElementById('ai-pedestal');
-        
-        if (canvasBg) canvasBg.style.background = backdrop.bg;
-        if (pedestal) pedestal.style.background = backdrop.pedestal;
-        if (aiImageRender) aiImageRender.style.filter = backdrop.filter;
-    }
+    // Real AI image generation (nano banana via n8n)
+    function generateAiImage() {
+        const description = adDescription.value.trim();
+        const imageFile = appState.uploadedFile || imageUpload.files[0];
 
-    if (enhanceAiBtn) {
-        enhanceAiBtn.addEventListener('click', () => {
-            rawPreviewWrapper.classList.add('d-none');
-            aiLoadingOverlay.classList.remove('d-none');
-            
-            // Mock AI rendering duration
-            setTimeout(() => {
+        if (!imageFile) {
+            showToast('Please upload a product photo first.', 'error');
+            return;
+        }
+        if (!description) {
+            showToast('Please write the ad description first — it drives the AI image.', 'error');
+            adDescription.focus();
+            return;
+        }
+
+        rawPreviewWrapper.classList.add('d-none');
+        aiPreviewWrapper.classList.add('d-none');
+        aiLoadingOverlay.classList.remove('d-none');
+
+        const formData = new FormData();
+        formData.append('file', imageFile);
+        formData.append('description', description);
+        formData.append('promoText', promoTextInput ? promoTextInput.value.trim() : '');
+        formData.append('promoPlacement', promoPlacementInput ? promoPlacementInput.value : 'top');
+        formData.append('aspectRatio', appState.activeAspectRatio);
+
+        fetch(`${WEBHOOK_BASE}/generate-image`, { method: 'POST', body: formData })
+            .then(res => {
+                if (!res.ok) throw new Error('Image generation failed');
+                return res.json();
+            })
+            .then(data => {
+                if (!data.imageUrl) throw new Error('No image URL in response');
+                appState.generatedImageUrl = data.imageUrl;
+                appState.approvedImageUrl = null; // must re-confirm
+                aiImageRender.src = data.imageUrl;
                 aiLoadingOverlay.classList.add('d-none');
                 aiPreviewWrapper.classList.remove('d-none');
-                aiImageRender.src = appState.uploadedImage;
-                applyBackdropStyle(0);
-                showToast(`Generated: ${backdrops[0].label}`, 'success');
-            }, 1800);
-        });
+                showToast('AI image generated! Confirm it or retry.', 'success');
+            })
+            .catch(err => {
+                console.error('AI image error:', err);
+                aiLoadingOverlay.classList.add('d-none');
+                rawPreviewWrapper.classList.remove('d-none');
+                showToast('AI image generation failed. Please try again.', 'error');
+            });
     }
 
-    if (aiRetryBtn) {
-        aiRetryBtn.addEventListener('click', () => {
-            aiPreviewWrapper.classList.add('d-none');
-            aiLoadingOverlay.classList.remove('d-none');
-            
-            // Mock AI cycle style
-            setTimeout(() => {
-                appState.activeBackdropIndex = (appState.activeBackdropIndex + 1) % backdrops.length;
-                applyBackdropStyle(appState.activeBackdropIndex);
-                
-                aiLoadingOverlay.classList.add('d-none');
-                aiPreviewWrapper.classList.remove('d-none');
-                showToast(`Cycled to backdrop: ${backdrops[appState.activeBackdropIndex].label}`, 'success');
-            }, 1000);
-        });
-    }
+    if (enhanceAiBtn) enhanceAiBtn.addEventListener('click', generateAiImage);
+    if (aiRetryBtn) aiRetryBtn.addEventListener('click', generateAiImage);
 
     if (aiConfirmBtn) {
         aiConfirmBtn.addEventListener('click', () => {
-            showToast('AI studio backdrop locked in successfully!', 'success');
+            if (!appState.generatedImageUrl) return;
+            appState.approvedImageUrl = appState.generatedImageUrl;
+
+            // Unlock Step 2 and carry the approved image over
+            const step2 = document.getElementById('step-2');
+            const thumb = document.getElementById('approved-image-thumb');
+            const thumbFrame = document.getElementById('approved-image-frame');
+            if (thumb) thumb.src = appState.generatedImageUrl;
+            if (thumbFrame) thumbFrame.classList.remove('d-none');
+            if (step2) {
+                step2.classList.remove('is-locked');
+                step2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            showToast('Image approved! Now set up your video below.', 'success');
             document.getElementById('ai-canvas').style.border = '2px solid var(--success)';
             setTimeout(() => {
                 document.getElementById('ai-canvas').style.border = '';
             }, 1500);
+        });
+    }
+
+    // Video action description counter
+    const videoDescription = document.getElementById('video-description');
+    const videoCharCurrent = document.getElementById('video-char-current');
+    if (videoDescription) {
+        videoDescription.addEventListener('input', function() {
+            videoCharCurrent.textContent = this.value.length;
         });
     }
 
@@ -229,24 +256,45 @@ document.addEventListener('DOMContentLoaded', () => {
         appState.description = this.value;
     });
 
-    const presetHook = document.getElementById('preset-hook');
-    const presetBenefit = document.getElementById('preset-benefit');
-    const presetCta = document.getElementById('preset-cta');
+    /* ==========================================
+       PROMO BANNER TEXT & PLACEMENT
+    ========================================== */
+    const promoTextInput = document.getElementById('promo-text');
+    const promoCharCurrent = document.getElementById('promo-char-current');
+    const promoPlacementChips = document.getElementById('promo-placement-chips');
+    const promoPlacementInput = document.getElementById('promo-placement-input');
+    const promoBannerPreview = document.getElementById('promo-banner-preview');
+    const promoBannerText = document.getElementById('promo-banner-text');
 
-    function updateDescriptionFromPresets() {
-        const hook = presetHook.value || '';
-        const benefit = presetBenefit.value || '';
-        const cta = presetCta.value || '';
-        
-        const fullText = [hook, benefit, cta].filter(Boolean).join(' ');
-        adDescription.value = fullText;
-        charCurrent.textContent = fullText.length;
-        appState.description = fullText;
+    // Shrink font until the text fits its container width — never clipped
+    function fitPromoText() {
+        let size = 16;
+        promoBannerText.style.fontSize = size + 'px';
+        while (promoBannerText.scrollWidth > promoBannerPreview.clientWidth - 32 && size > 9) {
+            size--;
+            promoBannerText.style.fontSize = size + 'px';
+        }
     }
 
-    if (presetHook) presetHook.addEventListener('change', updateDescriptionFromPresets);
-    if (presetBenefit) presetBenefit.addEventListener('change', updateDescriptionFromPresets);
-    if (presetCta) presetCta.addEventListener('change', updateDescriptionFromPresets);
+    if (promoTextInput) {
+        promoTextInput.addEventListener('input', function() {
+            promoCharCurrent.textContent = this.value.length;
+            const text = this.value.trim();
+            promoBannerPreview.classList.toggle('d-none', !text);
+            promoBannerText.textContent = text;
+            if (text) fitPromoText();
+        });
+    }
+
+    if (promoPlacementChips) {
+        promoPlacementChips.addEventListener('click', (e) => {
+            const button = e.target.closest('.chip');
+            if (!button) return;
+            promoPlacementChips.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            button.classList.add('active');
+            promoPlacementInput.value = button.dataset.value;
+        });
+    }
 
     /* ==========================================
        SELECT CHIPS ACTIONS (PLATFORM & RATIO)
@@ -335,6 +383,12 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        // Video generation uses the approved AI image — require it
+        if (!appState.approvedImageUrl) {
+            showToast('Please generate and approve your AI image first (✓ Use This Image).', 'error');
+            return;
+        }
+
         appState.activeStyle = document.getElementById('ad-type').value;
         appState.activeTone = document.getElementById('ad-tone').value;
 
@@ -342,42 +396,39 @@ document.addEventListener('DOMContentLoaded', () => {
         adBuilderForm.classList.add('d-none');
         const loadingState = document.getElementById('builder-loading-state');
         loadingState.classList.remove('d-none');
-        
+
         // Scroll to loader smoothly
         loadingState.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-        // Prepare FormData
-        const formData = new FormData();
-        formData.append('description', description);
-        formData.append('platform', appState.activePlatform);
-        formData.append('aspectRatio', appState.activeAspectRatio);
-        formData.append('adType', appState.activeStyle);
-        formData.append('tone', appState.activeTone);
-
-        const imageFile = appState.uploadedFile || imageUpload.files[0];
-        if (imageFile) {
-            formData.append('file', imageFile); // Attach image file
-        }
-
-        // Send POST request to n8n webhook
-        fetch('https://svenlabs.app.n8n.cloud/webhook/test', {
+        // Send approved image + settings to the video-generation webhook
+        fetch(`${WEBHOOK_BASE}/generate-video`, {
             method: 'POST',
-            body: formData
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                imageUrl: appState.approvedImageUrl,
+                description: (videoDescription && videoDescription.value.trim()) || description,
+                sceneDescription: description,
+                promoText: promoTextInput ? promoTextInput.value.trim() : '',
+                promoPlacement: promoPlacementInput ? promoPlacementInput.value : 'top',
+                platform: appState.activePlatform,
+                aspectRatio: appState.activeAspectRatio,
+                adType: appState.activeStyle,
+                tone: appState.activeTone
+            })
         })
         .then(response => {
             if (response.ok) {
-                return response.json().catch(() => ({})); // Parse JSON safely
+                return response.json().catch(() => ({}));
             } else {
                 throw new Error('Webhook returned non-OK status');
             }
         })
         .then(data => {
-            // Success: Hide loading, show success message
             loadingState.classList.add('d-none');
-            
-            // Extract returned video URL from n8n response, or fall back to high-quality template video for demo
-            const videoUrl = data.videoUrl || data.url || 'assets/cosmetics_ad.mp4';
-            
+
+            const videoUrl = data.videoUrl || data.url;
+            if (!videoUrl) throw new Error('No video URL in response');
+
             const successVideo = document.getElementById('success-video-player');
             if (successVideo) {
                 successVideo.src = videoUrl;
@@ -389,21 +440,9 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .catch(error => {
             console.error('Webhook Error:', error);
-            showToast('Webhook offline. Loading simulated sandbox ad result...', 'warning');
-            
-            // For a seamless demo experience, even if webhook is offline, we load a local fallback video preview!
-            setTimeout(() => {
-                loadingState.classList.add('d-none');
-                
-                const successVideo = document.getElementById('success-video-player');
-                if (successVideo) {
-                    // Fall back to a beautiful cosmetics video
-                    successVideo.src = 'assets/cosmetics_ad.mp4';
-                    successVideo.load();
-                }
-                
-                document.getElementById('builder-success-state').classList.remove('d-none');
-            }, 1500);
+            loadingState.classList.add('d-none');
+            adBuilderForm.classList.remove('d-none');
+            showToast('Video generation failed or timed out. Please try again.', 'error');
         });
     });
 
@@ -415,15 +454,26 @@ document.addEventListener('DOMContentLoaded', () => {
             adBuilderForm.reset();
             appState.uploadedFile = null;
             appState.uploadedImage = null;
-            appState.activeBackdropIndex = 0;
+            appState.generatedImageUrl = null;
+            appState.approvedImageUrl = null;
             imageUpload.value = '';
             imagePreview.src = '';
-            
-            // Reset preset selectors
-            if (presetHook) presetHook.selectedIndex = 0;
-            if (presetBenefit) presetBenefit.selectedIndex = 0;
-            if (presetCta) presetCta.selectedIndex = 0;
-            
+
+            // Reset promo banner UI
+            if (promoTextInput) promoTextInput.value = '';
+            if (promoCharCurrent) promoCharCurrent.textContent = '0';
+            if (promoBannerPreview) promoBannerPreview.classList.add('d-none');
+
+            // Reset video step
+            if (videoDescription) videoDescription.value = '';
+            if (videoCharCurrent) videoCharCurrent.textContent = '0';
+            const step2Reset = document.getElementById('step-2');
+            if (step2Reset) step2Reset.classList.add('is-locked');
+            const thumbReset = document.getElementById('approved-image-thumb');
+            if (thumbReset) thumbReset.removeAttribute('src');
+            const thumbFrameReset = document.getElementById('approved-image-frame');
+            if (thumbFrameReset) thumbFrameReset.classList.add('d-none');
+
             // Reset AI preview states
             rawPreviewWrapper.classList.add('d-none');
             aiPreviewWrapper.classList.add('d-none');
